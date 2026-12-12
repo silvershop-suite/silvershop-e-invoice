@@ -1,0 +1,7 @@
+---
+Name: silvershop-einvoice-routes
+Before: '#rootroutes'
+---
+SilverStripe\Control\Director:
+  rules:
+    'einvoice': 'SilverShop\EInvoice\Control\EInvoiceController'

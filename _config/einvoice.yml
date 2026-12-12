@@ -1,0 +1,147 @@
+---
+Name: silvershop-einvoice
+After:
+  - '#silvershop-invoicing'
+---
+SilverShop\Invoicing\ShopInvoice:
+  extensions:
+    - SilverShop\EInvoice\Extension\DocumentEInvoiceExtension
+SilverShop\Invoicing\ShopCreditMemo:
+  extensions:
+    - SilverShop\EInvoice\Extension\DocumentEInvoiceExtension
+SilverShop\Invoicing\InvoiceAdmin:
+  extensions:
+    - SilverShop\EInvoice\Extension\DocumentsAdminExtension
+SilverShop\Invoicing\CreditMemoAdmin:
+  extensions:
+    - SilverShop\EInvoice\Extension\DocumentsAdminExtension
+SilverStripe\SiteConfig\SiteConfig:
+  extensions:
+    - SilverShop\EInvoice\Extension\EInvoiceSettingsExtension
+
+SilverShop\EInvoice\EInvoiceService:
+  default_syntax: peppol-bis-3
+  syntaxes:
+    # Peppol BIS Billing 3.0: the CIUS of EN 16931 that the Peppol network uses (Belgium, Netherlands B2G, Nordic countries …).
+    # Bookkeeping software reads it in most countries.
+    peppol-bis-3:
+      title: 'Peppol BIS Billing 3.0 (UBL)'
+      writer: SilverShop\EInvoice\Writer\UblWriter
+      customization: 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0'
+      profile: 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0'
+    # NLCIUS, the Dutch CIUS of EN 16931, in UBL: SI-UBL 2.0. The same file as Peppol, without what NLCIUS does not
+    # recommend (BR-NL-24 to BR-NL-35).
+    nlcius:
+      title: 'NLCIUS / SI-UBL 2.0 (UBL, Netherlands)'
+      writer: SilverShop\EInvoice\Writer\UblWriter
+      customization: 'urn:cen.eu:en16931:2017#compliant#urn:fdc:nen.nl:nlcius:v1.0'
+      profile: 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0'
+      omit:
+        PrecedingInvoiceDate: true
+        SellerTaxRegistration: true
+        SellerLegalInfo: true
+        AddressLine: true
+        CountrySubentity: true
+        PaymentAccountName: true
+        PaymentBranch: true
+        AllowanceChargeReasonCode: true
+        ExemptionReasonCode: true
+
+SilverShop\EInvoice\Check\EInvoiceCheck:
+  # The seller's contact (name, phone, email) for a buyer in the same country: XRechnung and the German rules of Peppol.
+  contact_countries:
+    DE: true
+  # The seller's registration number with one of these schemes: KVK or OIN in the Netherlands (NLCIUS BR-NL-1, NL-R-003).
+  legal_id_schemes:
+    NL:
+      '0106': true
+      '0190': true
+
+SilverShop\EInvoice\Build\EInvoiceBuilder:
+  # VATEX code of the small business scheme, where the code list has one for the country.
+  small_business_codes:
+    FR: 'VATEX-FR-FRANCHISE'
+
+# Identifiers per country, see SilverShop\EInvoice\Build\Identifiers. Schemes: Peppol EAS code list (electronic address) and
+# ISO 6523 ICD (legal registration). A shop or a module adds a country in its own YAML.
+SilverShop\EInvoice\Build\Identifiers:
+  endpoint_rules:
+    # Belgium: the enterprise number (KBO/BCE), also the digits of the VAT number.
+    BE:
+      - { scheme: '0208', from: registration_digits, pad: 10, pattern: '^[01][0-9]{9}$' }
+      - { scheme: '0208', from: vat_digits, pad: 10, pattern: '^[01][0-9]{9}$' }
+    # Netherlands: the KVK number, else the VAT number (9944).
+    NL:
+      - { scheme: '0106', from: registration_digits, pattern: '^[0-9]{8}$' }
+    # France: SIRET or SIREN, else the VAT number (9957).
+    FR:
+      - { scheme: '0009', from: registration_digits, pattern: '^[0-9]{14}$' }
+      - { scheme: '0002', from: registration_digits, pattern: '^[0-9]{9}$' }
+  vat_schemes:
+    AD: '9922'
+    AL: '9923'
+    AT: '9914'
+    BA: '9924'
+    BE: '9925'
+    BG: '9926'
+    CH: '9927'
+    CY: '9928'
+    CZ: '9929'
+    DE: '9930'
+    EE: '9931'
+    ES: '9920'
+    FR: '9957'
+    GB: '9932'
+    GR: '9933'
+    HR: '9934'
+    HU: '9910'
+    IE: '9935'
+    LI: '9936'
+    LT: '9937'
+    LU: '9938'
+    LV: '9939'
+    MC: '9940'
+    ME: '9941'
+    MK: '9942'
+    MT: '9943'
+    NL: '9944'
+    PL: '9945'
+    PT: '9946'
+    RO: '9947'
+    RS: '9948'
+    SI: '9949'
+    SK: '9950'
+    SM: '9951'
+    TR: '9952'
+  legal_rules:
+    BE:
+      - { scheme: '0208', from: registration_digits, pad: 10, pattern: '^[01][0-9]{9}$' }
+      - { scheme: '0208', from: vat_digits, pad: 10, pattern: '^[01][0-9]{9}$' }
+    NL:
+      - { scheme: '0106', from: registration_digits, pattern: '^[0-9]{8}$' }
+    # The SIREN, also the first nine digits of a SIRET.
+    FR:
+      - { scheme: '0002', from: registration_digits, take: 9, pattern: '^[0-9]{9}$' }
+
+SilverShop\EInvoice\Build\UnitCodes:
+  default_code: C62
+  units:
+    kg: KGM
+    g: GRM
+    mg: MGM
+    t: TNE
+    m: MTR
+    cm: CMT
+    mm: MMT
+    km: KMT
+    m2: MTK
+    'm²': MTK
+    m3: MTQ
+    'm³': MTQ
+    l: LTR
+    cl: CLT
+    ml: MLT
+    h: HUR
+    min: MIN
+    stuks: H87
+    pcs: H87

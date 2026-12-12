@@ -1,0 +1,52 @@
+fr:
+  SilverShop\EInvoice\Admin\EInvoiceExportButton:
+    EXPORT: 'Exporter les factures électroniques'
+    FROM: 'Du'
+    TO: 'au'
+  SilverShop\EInvoice\Build\EInvoiceBuilder:
+    COSTS: 'Frais'
+    DIFFERENCE: 'Écart avec le total'
+    DISCOUNT: 'Remise'
+    ITEM: 'Article'
+  SilverShop\EInvoice\Build\PartyBuilder:
+    CUSTOMER: 'Client'
+  SilverShop\EInvoice\Check\EInvoiceCheck:
+    BUYER_ADDRESS: 'La commande n''a pas d''adresse du client avec un pays.'
+    BUYER_ENDPOINT: 'Aucune adresse électronique (identifiant Peppol) n''est connue pour le numéro de TVA du client : cette facture électronique ne peut pas passer par Peppol. Un logiciel comptable peut quand même la lire.'
+    CONTACT: 'Les clients professionnels en {country} ont besoin du numéro de téléphone et de l''adresse e-mail de la boutique sur une facture électronique. Renseignez-les dans le Profil de la boutique.'
+    LEGAL_ID: 'Les règles de {country} demandent le numéro d''immatriculation de la boutique sur une facture électronique. Renseignez-le sous la forme du pays.'
+    NO_IBAN: 'Il reste un montant à payer, mais aucun IBAN de la boutique n''a été trouvé. Renseignez le compte bancaire de la boutique.'
+    ROUNDING: 'Les lignes s''écartent de {amount} du total du document. La facture électronique l''indique comme montant d''arrondi.'
+    SELLER_ADDRESS: 'L''adresse de la boutique n''est pas complète dans les champs (rue, code postal, ville, pays). Renseignez-la dans le Profil de la boutique.'
+    SELLER_ENDPOINT: 'La boutique n''a pas d''adresse électronique (identifiant Peppol), dont Peppol a besoin. Renseignez-la sous Paramètres → Boutique → Facture électronique, ou renseignez le numéro de TVA ou d''immatriculation de la boutique.'
+  SilverShop\EInvoice\EInvoiceExport:
+    SUMMARY: 'Factures électroniques émises du {from} au {to} : {count}.'
+  SilverShop\EInvoice\Extension\DocumentEInvoiceExtension:
+    DOWNLOAD: 'Télécharger la facture électronique (UBL)'
+    EINVOICE: 'Facture électronique'
+    KEPT: '{syntax}. Conservée depuis le {date} ({reason}), SHA-256 {checksum}.'
+    NOT_YET: '{syntax}. Créée au premier téléchargement, envoi par e-mail, export ou transmission, avec les données de la boutique de ce moment.'
+    REASON_DOWNLOAD: 'téléchargée'
+    REASON_EMAIL: 'envoyée par e-mail'
+    REASON_EXPORT: 'exportée'
+    REASON_PEPPOL: 'transmise via Peppol'
+    RECORDED: '{syntax}. Ses données ont été enregistrées à l''émission ; le fichier est créé au premier téléchargement, envoi par e-mail, export ou transmission.'
+  SilverShop\EInvoice\Extension\EInvoiceSettingsExtension:
+    ATTACH: 'Joindre la facture électronique (XML) à l''e-mail d''une facture ou d''un avoir à une entreprise'
+    ATTACH_DESC: 'À côté du PDF, pour les clients avec un nom d''entreprise ou un numéro de TVA. Les particuliers reçoivent seulement le PDF.'
+    CONTACT: 'Contact pour les factures'
+    CONTACT_DESC: 'Un nom ou un service, par exemple « Comptabilité », avec l''adresse e-mail et le numéro de téléphone du profil de la boutique. Vide : le nom de la boutique. Les clients professionnels allemands ont besoin des trois.'
+    EMBED_PDF: 'Mettre le PDF dans la facture électronique'
+    EMBED_PDF_DESC: 'Les logiciels comptables l''affichent à côté des données. Le fichier devient plus lourd.'
+    INTRO: 'Une facture électronique est la facture ou l''avoir sous forme de données structurées (XML) qu''un logiciel comptable peut lire. Chaque document émis en a une ; téléchargez-la sur le document, ou exportez une période sous Factures.'
+    PEPPOL_ID: 'Adresse électronique (identifiant Peppol)'
+    PEPPOL_ID_BAD: 'L''adresse électronique n''est pas de la forme schéma:numéro, par exemple 0208:0123456749. Elle n''est pas utilisée.'
+    PEPPOL_ID_DESC: 'Là où la boutique reçoit les factures électroniques, sous la forme schéma:numéro, par exemple 0208:0123456749 (numéro d''entreprise belge) ou 0009:12345678900012 (SIRET). Vide : {derived}.'
+    PEPPOL_ID_NONE: 'aucune, renseignez le numéro de TVA'
+    SYNTAX: 'Format'
+    SYNTAX_DEFAULT: 'Par défaut : {syntax}'
+    SYNTAX_DESC: 'Peppol BIS Billing 3.0 convient à la plupart des logiciels comptables et c''est le format du réseau Peppol. NLCIUS (SI-UBL 2.0) est la variante néerlandaise. Un document garde le fichier qu''il a reçu en premier.'
+    TAB: 'Facture électronique'
+  SilverShop\EInvoice\NotAvailableException:
+    BEFORE_13: '{number} a été émis avant invoicing 1.3 et n''a pas de lignes figées : aucune facture électronique ne peut en être créée.'
+    DRAFT: 'Un brouillon n''a pas de facture électronique. Émettez-le d''abord.'

@@ -1,0 +1,71 @@
+{
+    "name": "silvershop-suite/e-invoice",
+    "description": "E-invoices for SilverShop: the invoices and credit memos of silvershop-suite/invoicing as EN 16931 UBL (Peppol BIS Billing 3.0, NLCIUS), to download, export for the bookkeeper or attach to the email.",
+    "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "silvershop",
+        "e-invoice",
+        "ubl",
+        "peppol",
+        "en16931",
+        "nlcius"
+    ],
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Remy Vaartjes",
+            "email": "remy@xd.nl",
+            "role": "Lead developer"
+        },
+        {
+            "name": "SilverShop-Suite Contributors"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/silvershop-suite/silvershop-ledger.git"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-xmlwriter": "*",
+        "ext-zip": "*",
+        "silverstripe/framework": "^6.0",
+        "silvershop/core": "^6.2",
+        "silvershop-suite/invoicing": "^1.6",
+        "lekoala/silverstripe-cms-actions": "^2.0"
+    },
+    "require-dev": {
+        "omnipay/dummy": "^3.0",
+        "phpunit/phpunit": "^11.0",
+        "silverstripe/sqlite3": "^4"
+    },
+    "suggest": {
+        "silvershop-suite/store-profile": "The shop's legal name, address in fields, registration number and bank account (1.3) on the e-invoice.",
+        "silvershop-suite/vat-compliance": "The customer's VAT number, intra-Community supplies, reverse charge and exports on the e-invoice.",
+        "silvershop-suite/peppol": "Sends the e-invoices through a Peppol access point (Belgian business customers)."
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/recipe-plugin": true,
+            "silverstripe/vendor-plugin": true,
+            "php-http/discovery": false
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "SilverShop\\EInvoice\\": "src/",
+            "SilverShop\\EInvoice\\Tests\\": "tests/php/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

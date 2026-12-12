@@ -1,0 +1,52 @@
+es:
+  SilverShop\EInvoice\Admin\EInvoiceExportButton:
+    EXPORT: 'Exportar facturas electrónicas'
+    FROM: 'Del'
+    TO: 'al'
+  SilverShop\EInvoice\Build\EInvoiceBuilder:
+    COSTS: 'Gastos'
+    DIFFERENCE: 'Diferencia con el total'
+    DISCOUNT: 'Descuento'
+    ITEM: 'Artículo'
+  SilverShop\EInvoice\Build\PartyBuilder:
+    CUSTOMER: 'Cliente'
+  SilverShop\EInvoice\Check\EInvoiceCheck:
+    BUYER_ADDRESS: 'El pedido no tiene una dirección del cliente con un país.'
+    BUYER_ENDPOINT: 'No se conoce ninguna dirección electrónica (ID de Peppol) para el NIF-IVA del cliente, así que esta factura electrónica no puede ir por Peppol. Un programa de contabilidad sí puede leerla.'
+    CONTACT: 'Los clientes empresariales en {country} necesitan el teléfono y el correo electrónico de la tienda en una factura electrónica. Rellénalos en el Perfil de la tienda.'
+    LEGAL_ID: 'Las normas de {country} piden el número de registro de la tienda en una factura electrónica. Rellénalo en la forma del país.'
+    NO_IBAN: 'Queda algo por pagar, pero no se ha encontrado un IBAN de la tienda. Rellena la cuenta bancaria de la tienda.'
+    ROUNDING: 'Las líneas se desvían {amount} del total del documento. La factura electrónica lo indica como importe de redondeo.'
+    SELLER_ADDRESS: 'La dirección de la tienda no está completa en los campos (calle, código postal, ciudad, país). Rellénala en el Perfil de la tienda.'
+    SELLER_ENDPOINT: 'La tienda no tiene dirección electrónica (ID de Peppol), que Peppol necesita. Rellénala en Ajustes → Tienda → Factura electrónica, o rellena el NIF-IVA o el número de registro de la tienda.'
+  SilverShop\EInvoice\EInvoiceExport:
+    SUMMARY: 'Facturas electrónicas emitidas del {from} al {to}: {count}.'
+  SilverShop\EInvoice\Extension\DocumentEInvoiceExtension:
+    DOWNLOAD: 'Descargar factura electrónica (UBL)'
+    EINVOICE: 'Factura electrónica'
+    KEPT: '{syntax}. Guardada desde el {date} ({reason}), SHA-256 {checksum}.'
+    NOT_YET: '{syntax}. Se crea en la primera descarga, envío por correo, exportación o transmisión, con los datos de la tienda de ese momento.'
+    REASON_DOWNLOAD: 'descargada'
+    REASON_EMAIL: 'enviada por correo'
+    REASON_EXPORT: 'exportada'
+    REASON_PEPPOL: 'enviada por Peppol'
+    RECORDED: '{syntax}. Sus datos se registraron al emitirla; el archivo se crea en la primera descarga, envío por correo, exportación o transmisión.'
+  SilverShop\EInvoice\Extension\EInvoiceSettingsExtension:
+    ATTACH: 'Adjuntar la factura electrónica (XML) al correo de una factura o factura rectificativa a una empresa'
+    ATTACH_DESC: 'Junto al PDF, para clientes con nombre de empresa o número de IVA. Los consumidores solo reciben el PDF.'
+    CONTACT: 'Contacto para facturas'
+    CONTACT_DESC: 'Un nombre o un departamento, por ejemplo "Administración", con el correo y el teléfono del perfil de la tienda. Vacío: el nombre de la tienda. Los clientes empresariales alemanes necesitan los tres.'
+    EMBED_PDF: 'Incluir el PDF en la factura electrónica'
+    EMBED_PDF_DESC: 'Los programas de contabilidad lo muestran junto a los datos. El archivo pesa más.'
+    INTRO: 'Una factura electrónica es la factura o factura rectificativa como datos estructurados (XML) que un programa de contabilidad puede leer. Cada documento emitido tiene una; descárgala en el documento, o exporta un periodo en Facturas.'
+    PEPPOL_ID: 'Dirección electrónica (ID de Peppol)'
+    PEPPOL_ID_BAD: 'La dirección electrónica no tiene la forma esquema:número, por ejemplo 0208:0123456749. No se usa.'
+    PEPPOL_ID_DESC: 'Donde la tienda recibe facturas electrónicas, como esquema:número, por ejemplo 0208:0123456749 (número de empresa belga) o 9920:ESB12345678 (NIF-IVA). Vacío: {derived}.'
+    PEPPOL_ID_NONE: 'ninguna, rellena el NIF-IVA'
+    SYNTAX: 'Formato'
+    SYNTAX_DEFAULT: 'Por defecto: {syntax}'
+    SYNTAX_DESC: 'Peppol BIS Billing 3.0 sirve para la mayoría de los programas de contabilidad y es el formato de la red Peppol. NLCIUS (SI-UBL 2.0) es la variante neerlandesa. Un documento conserva el archivo que recibió primero.'
+    TAB: 'Factura electrónica'
+  SilverShop\EInvoice\NotAvailableException:
+    BEFORE_13: '{number} se emitió antes de invoicing 1.3 y no tiene líneas registradas, así que no se puede crear una factura electrónica.'
+    DRAFT: 'Un borrador no tiene factura electrónica. Emítelo primero.'

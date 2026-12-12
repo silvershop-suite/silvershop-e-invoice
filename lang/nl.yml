@@ -1,0 +1,52 @@
+nl:
+  SilverShop\EInvoice\Admin\EInvoiceExportButton:
+    EXPORT: 'E-facturen exporteren'
+    FROM: 'Van'
+    TO: 'tot en met'
+  SilverShop\EInvoice\Build\EInvoiceBuilder:
+    COSTS: 'Kosten'
+    DIFFERENCE: 'Verschil met het totaal'
+    DISCOUNT: 'Korting'
+    ITEM: 'Artikel'
+  SilverShop\EInvoice\Build\PartyBuilder:
+    CUSTOMER: 'Klant'
+  SilverShop\EInvoice\Check\EInvoiceCheck:
+    BUYER_ADDRESS: 'De bestelling heeft geen adres van de klant met een land.'
+    BUYER_ENDPOINT: 'Bij het btw-nummer van de klant is geen elektronisch adres (Peppol-ID) bekend, dus deze e-factuur kan niet via Peppol. Boekhoudsoftware kan hem wel lezen.'
+    CONTACT: 'Zakelijke klanten in {country} hebben het telefoonnummer en e-mailadres van de winkel op een e-factuur nodig. Vul ze in bij Winkelprofiel.'
+    LEGAL_ID: 'De regels van {country} vragen om het registratienummer van de winkel op een e-factuur. Vul het in, in de vorm van het land.'
+    NO_IBAN: 'Er staat nog iets open, maar er is geen IBAN van de winkel gevonden. Vul de bankrekening van de winkel in.'
+    ROUNDING: 'De regels wijken {amount} af van het totaal van het document. De e-factuur heeft dat als afrondingsbedrag.'
+    SELLER_ADDRESS: 'Het adres van de winkel staat niet compleet in velden (straat, postcode, plaats, land). Vul het in bij Winkelprofiel.'
+    SELLER_ENDPOINT: 'De winkel heeft geen elektronisch adres (Peppol-ID), en dat heeft Peppol nodig. Vul het in bij Instellingen → Winkel → E-factuur, of vul het btw-nummer of registratienummer van de winkel in.'
+  SilverShop\EInvoice\EInvoiceExport:
+    SUMMARY: 'E-facturen uitgegeven van {from} tot en met {to}: {count}.'
+  SilverShop\EInvoice\Extension\DocumentEInvoiceExtension:
+    DOWNLOAD: 'E-factuur downloaden (UBL)'
+    EINVOICE: 'E-factuur'
+    KEPT: '{syntax}. Bewaard sinds {date} ({reason}), SHA-256 {checksum}.'
+    NOT_YET: '{syntax}. Wordt gemaakt bij de eerste download, e-mail, export of verzending, met de gegevens van de winkel van dat moment.'
+    REASON_DOWNLOAD: 'gedownload'
+    REASON_EMAIL: 'gemaild'
+    REASON_EXPORT: 'geëxporteerd'
+    REASON_PEPPOL: 'verstuurd via Peppol'
+    RECORDED: '{syntax}. De gegevens zijn vastgelegd bij het uitgeven; het bestand wordt gemaakt bij de eerste download, e-mail, export of verzending.'
+  SilverShop\EInvoice\Extension\EInvoiceSettingsExtension:
+    ATTACH: 'De e-factuur (XML) meesturen met de e-mail van een factuur of creditnota aan een bedrijf'
+    ATTACH_DESC: 'Naast de pdf, voor klanten met een bedrijfsnaam of btw-nummer. Consumenten krijgen alleen de pdf.'
+    CONTACT: 'Contact voor facturen'
+    CONTACT_DESC: 'Een naam of afdeling, zoals "Administratie", met het e-mailadres en telefoonnummer uit het winkelprofiel. Leeg: de naam van de winkel. Duitse zakelijke klanten hebben alle drie nodig.'
+    EMBED_PDF: 'De pdf in de e-factuur zetten'
+    EMBED_PDF_DESC: 'Boekhoudsoftware toont hem naast de gegevens. Het bestand wordt er groter van.'
+    INTRO: 'Een e-factuur is de factuur of creditnota als gestructureerde gegevens (XML) die boekhoudsoftware kan inlezen. Elk uitgegeven document heeft er een; download hem op het document, of exporteer een periode bij Facturen.'
+    PEPPOL_ID: 'Elektronisch adres (Peppol-ID)'
+    PEPPOL_ID_BAD: 'Het elektronisch adres is niet schema:nummer, zoals 0208:0123456749. Het wordt niet gebruikt.'
+    PEPPOL_ID_DESC: 'Waar de winkel e-facturen ontvangt, als schema:nummer, zoals 0208:0123456749 (Belgisch ondernemingsnummer) of 0106:12345678 (KVK). Leeg: {derived}.'
+    PEPPOL_ID_NONE: 'geen, vul het btw-nummer in'
+    SYNTAX: 'Formaat'
+    SYNTAX_DEFAULT: 'Standaard: {syntax}'
+    SYNTAX_DESC: 'Peppol BIS Billing 3.0 past bij de meeste boekhoudsoftware en is het formaat van het Peppol-netwerk. NLCIUS (SI-UBL 2.0) is de Nederlandse variant. Een document houdt het bestand dat het als eerste kreeg.'
+    TAB: 'E-factuur'
+  SilverShop\EInvoice\NotAvailableException:
+    BEFORE_13: '{number} is uitgegeven voor invoicing 1.3 en heeft geen vastgelegde regels, dus er kan geen e-factuur van gemaakt worden.'
+    DRAFT: 'Een concept heeft geen e-factuur. Geef het eerst uit.'

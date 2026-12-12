@@ -1,0 +1,52 @@
+de:
+  SilverShop\EInvoice\Admin\EInvoiceExportButton:
+    EXPORT: 'E-Rechnungen exportieren'
+    FROM: 'Von'
+    TO: 'bis'
+  SilverShop\EInvoice\Build\EInvoiceBuilder:
+    COSTS: 'Kosten'
+    DIFFERENCE: 'Differenz zur Summe'
+    DISCOUNT: 'Rabatt'
+    ITEM: 'Artikel'
+  SilverShop\EInvoice\Build\PartyBuilder:
+    CUSTOMER: 'Kunde'
+  SilverShop\EInvoice\Check\EInvoiceCheck:
+    BUYER_ADDRESS: 'Die Bestellung hat keine Adresse des Kunden mit einem Land.'
+    BUYER_ENDPOINT: 'Zur USt-IdNr. des Kunden ist keine elektronische Adresse (Peppol-ID) bekannt, daher kann diese E-Rechnung nicht über Peppol gehen. Buchhaltungssoftware kann sie trotzdem lesen.'
+    CONTACT: 'Geschäftskunden in {country} brauchen die Telefonnummer und E-Mail-Adresse des Shops auf einer E-Rechnung. Füllen Sie sie im Shop-Profil aus.'
+    LEGAL_ID: 'Die Regeln von {country} verlangen die Registernummer des Shops auf einer E-Rechnung. Füllen Sie sie in der Form des Landes aus.'
+    NO_IBAN: 'Es ist noch etwas zu zahlen, aber es wurde keine IBAN des Shops gefunden. Füllen Sie das Bankkonto des Shops aus.'
+    ROUNDING: 'Die Positionen weichen um {amount} von der Summe des Dokuments ab. Die E-Rechnung führt das als Rundungsbetrag.'
+    SELLER_ADDRESS: 'Die Adresse des Shops ist nicht vollständig in Feldern erfasst (Straße, Postleitzahl, Ort, Land). Füllen Sie sie im Shop-Profil aus.'
+    SELLER_ENDPOINT: 'Der Shop hat keine elektronische Adresse (Peppol-ID), die Peppol braucht. Füllen Sie sie unter Einstellungen → Shop → E-Rechnung aus, oder füllen Sie die USt-IdNr. oder Registernummer des Shops aus.'
+  SilverShop\EInvoice\EInvoiceExport:
+    SUMMARY: 'E-Rechnungen ausgestellt von {from} bis {to}: {count}.'
+  SilverShop\EInvoice\Extension\DocumentEInvoiceExtension:
+    DOWNLOAD: 'E-Rechnung herunterladen (UBL)'
+    EINVOICE: 'E-Rechnung'
+    KEPT: '{syntax}. Aufbewahrt seit {date} ({reason}), SHA-256 {checksum}.'
+    NOT_YET: '{syntax}. Wird beim ersten Herunterladen, Mailen, Exportieren oder Senden erstellt, mit den Angaben des Shops von diesem Moment.'
+    REASON_DOWNLOAD: 'heruntergeladen'
+    REASON_EMAIL: 'gemailt'
+    REASON_EXPORT: 'exportiert'
+    REASON_PEPPOL: 'über Peppol gesendet'
+    RECORDED: '{syntax}. Die Daten wurden bei der Ausstellung festgehalten; die Datei wird beim ersten Herunterladen, Mailen, Exportieren oder Senden erstellt.'
+  SilverShop\EInvoice\Extension\EInvoiceSettingsExtension:
+    ATTACH: 'Die E-Rechnung (XML) an die E-Mail einer Rechnung oder Rechnungskorrektur an ein Unternehmen anhängen'
+    ATTACH_DESC: 'Neben dem PDF, für Kunden mit Firmenname oder USt-IdNr. Verbraucher erhalten nur das PDF.'
+    CONTACT: 'Kontakt für Rechnungen'
+    CONTACT_DESC: 'Ein Name oder eine Abteilung, z. B. "Buchhaltung", mit der E-Mail-Adresse und Telefonnummer des Shop-Profils. Leer: der Name des Shops. Deutsche Geschäftskunden brauchen alle drei.'
+    EMBED_PDF: 'Das PDF in die E-Rechnung aufnehmen'
+    EMBED_PDF_DESC: 'Buchhaltungssoftware zeigt es neben den Daten. Die Datei wird dadurch größer.'
+    INTRO: 'Eine E-Rechnung ist die Rechnung oder Rechnungskorrektur als strukturierte Daten (XML), die Buchhaltungssoftware lesen kann. Jedes ausgestellte Dokument hat eine; laden Sie sie am Dokument herunter, oder exportieren Sie einen Zeitraum unter Rechnungen.'
+    PEPPOL_ID: 'Elektronische Adresse (Peppol-ID)'
+    PEPPOL_ID_BAD: 'Die elektronische Adresse ist nicht Schema:Nummer, z. B. 0208:0123456749. Sie wird nicht verwendet.'
+    PEPPOL_ID_DESC: 'Wo der Shop E-Rechnungen empfängt, als Schema:Nummer, z. B. 0208:0123456749 (belgische Unternehmensnummer) oder 0088:4000001000005 (GLN). Leer: {derived}.'
+    PEPPOL_ID_NONE: 'keine, füllen Sie die USt-IdNr. aus'
+    SYNTAX: 'Format'
+    SYNTAX_DEFAULT: 'Standard: {syntax}'
+    SYNTAX_DESC: 'Peppol BIS Billing 3.0 passt zu den meisten Buchhaltungsprogrammen und ist das Format des Peppol-Netzwerks. NLCIUS (SI-UBL 2.0) ist die niederländische Variante. Ein Dokument behält die Datei, die es zuerst bekam.'
+    TAB: 'E-Rechnung'
+  SilverShop\EInvoice\NotAvailableException:
+    BEFORE_13: '{number} wurde vor invoicing 1.3 ausgestellt und hat keine festgehaltenen Positionen, daher kann keine E-Rechnung daraus erstellt werden.'
+    DRAFT: 'Ein Entwurf hat keine E-Rechnung. Stellen Sie ihn zuerst aus.'

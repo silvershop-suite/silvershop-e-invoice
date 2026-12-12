@@ -1,0 +1,52 @@
+en:
+  SilverShop\EInvoice\Admin\EInvoiceExportButton:
+    EXPORT: 'Export e-invoices'
+    FROM: 'From'
+    TO: 'to'
+  SilverShop\EInvoice\Build\EInvoiceBuilder:
+    COSTS: 'Costs'
+    DIFFERENCE: 'Difference with the total'
+    DISCOUNT: 'Discount'
+    ITEM: 'Item'
+  SilverShop\EInvoice\Build\PartyBuilder:
+    CUSTOMER: 'Customer'
+  SilverShop\EInvoice\Check\EInvoiceCheck:
+    BUYER_ADDRESS: 'The order has no address of the customer with a country.'
+    BUYER_ENDPOINT: 'No electronic address (Peppol ID) is known for the VAT number of the customer, so this e-invoice can''t be sent through Peppol. Bookkeeping software can still read it.'
+    CONTACT: 'Business customers in {country} need the phone number and email address of the shop on an e-invoice. Fill them in under Store profile.'
+    LEGAL_ID: 'The rules of {country} ask for the registration number of the shop on an e-invoice. Fill it in, in the form of the country.'
+    NO_IBAN: 'Something is still to be paid, but no IBAN of the shop was found. Fill in the bank account of the shop.'
+    ROUNDING: 'The lines are {amount} off the total of the document. The e-invoice has it as a rounding amount.'
+    SELLER_ADDRESS: 'The address of the shop is not complete in fields (street, postal code, city, country). Fill it in under Store profile.'
+    SELLER_ENDPOINT: 'The shop has no electronic address (Peppol ID), which Peppol needs. Fill it in under Settings → Shop → E-invoice, or fill in the VAT number or registration number of the shop.'
+  SilverShop\EInvoice\EInvoiceExport:
+    SUMMARY: 'E-invoices issued from {from} to {to}: {count}.'
+  SilverShop\EInvoice\Extension\DocumentEInvoiceExtension:
+    DOWNLOAD: 'Download e-invoice (UBL)'
+    EINVOICE: 'E-invoice'
+    KEPT: '{syntax}. Kept since {date} ({reason}), SHA-256 {checksum}.'
+    NOT_YET: '{syntax}. Made the first time it is downloaded, emailed, exported or sent, with the details of the shop as they are then.'
+    REASON_DOWNLOAD: 'downloaded'
+    REASON_EMAIL: 'emailed'
+    REASON_EXPORT: 'exported'
+    REASON_PEPPOL: 'sent through Peppol'
+    RECORDED: '{syntax}. Its data was recorded when it was issued; the file is made the first time it is downloaded, emailed, exported or sent.'
+  SilverShop\EInvoice\Extension\EInvoiceSettingsExtension:
+    ATTACH: 'Attach the e-invoice (XML) to the email of an invoice or credit memo to a business'
+    ATTACH_DESC: 'Next to the PDF, for customers with a company name or VAT number. Consumers only get the PDF.'
+    CONTACT: 'Contact for invoices'
+    CONTACT_DESC: 'A name or a department, such as "Accounts", with the email address and phone number of the store profile. Empty: the name of the shop. German business customers need all three.'
+    EMBED_PDF: 'Put the PDF in the e-invoice'
+    EMBED_PDF_DESC: 'Bookkeeping software shows it next to the data. It makes the file bigger.'
+    INTRO: 'An e-invoice is the invoice or credit memo as structured data (XML) that bookkeeping software can read. It is made of every issued document; download it on the document, or export a period under Invoices.'
+    PEPPOL_ID: 'Electronic address (Peppol ID)'
+    PEPPOL_ID_BAD: 'The electronic address is not scheme:number, such as 0208:0123456749. It is not used.'
+    PEPPOL_ID_DESC: 'Where the shop receives e-invoices, as scheme:number, such as 0208:0123456749 (Belgian enterprise number) or 0106:12345678 (KVK). Empty: {derived}.'
+    PEPPOL_ID_NONE: 'none, fill in the VAT number'
+    SYNTAX: 'Format'
+    SYNTAX_DEFAULT: 'Default: {syntax}'
+    SYNTAX_DESC: 'Peppol BIS Billing 3.0 suits most bookkeeping software and is the format of the Peppol network. NLCIUS (SI-UBL 2.0) is the Dutch variant. A document keeps the file it was given first.'
+    TAB: 'E-invoice'
+  SilverShop\EInvoice\NotAvailableException:
+    BEFORE_13: '{number} was issued before invoicing 1.3 and has no frozen line data, so no e-invoice can be made of it.'
+    DRAFT: 'A draft has no e-invoice. Issue it first.'
